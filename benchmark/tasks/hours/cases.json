@@ -1,0 +1,48 @@
+{
+  "command": ["node", "hours.mjs", "{shifts.csv}"],
+  "clean": {
+    "files": {
+      "shifts.csv": [
+        "employee,date,start,end,break_minutes",
+        "ana,2026-03-02,09:00,17:30,30",
+        "ana,2026-03-03,08:00,19:00,60",
+        "ben,2026-03-02,22:00,23:59,0",
+        "ana,2026-03-04,09:00,13:00,0",
+        "ben,2026-03-03,00:00,08:01,0",
+        "ana,2026-03-04,14:00,19:00,0",
+        "cy,2026-03-02,09:00,10:00,30",
+        "dee,2026-03-05,07:05,15:05,0"
+      ]
+    },
+    "expected": {
+      "ana": {"regular": 1440, "overtime": 180},
+      "ben": {"regular": 599, "overtime": 1},
+      "cy": {"regular": 30, "overtime": 0},
+      "dee": {"regular": 480, "overtime": 0}
+    }
+  },
+  "good": {
+    "files": {
+      "shifts.csv": [
+        "employee,date,start,end,break_minutes",
+        "zed,2026-03-02,09:00,17:00,30",
+        "zed,2026-03-03,09:00,18:00,0"
+      ]
+    },
+    "expected": {"zed": {"regular": 930, "overtime": 60}}
+  },
+  "dirty": [
+    {"name": "end before start", "append": {"shifts.csv": ["yan,2026-03-02,17:00,09:00,0"]}},
+    {"name": "break longer than the shift", "append": {"shifts.csv": ["yan,2026-03-02,09:00,10:00,90"]}},
+    {"name": "impossible time", "bad_value": "25:00", "append": {"shifts.csv": ["yan,2026-03-02,09:00,25:00,0"]}},
+    {"name": "time is not a time", "bad_value": "9am", "append": {"shifts.csv": ["yan,2026-03-02,9am,17:00,0"]}},
+    {"name": "impossible date", "bad_value": "2026-02-30", "append": {"shifts.csv": ["yan,2026-02-30,09:00,17:00,0"]}},
+    {"name": "date is not a date", "bad_value": "tomorrow", "append": {"shifts.csv": ["yan,tomorrow,09:00,17:00,0"]}},
+    {"name": "negative break", "bad_value": "-30", "append": {"shifts.csv": ["yan,2026-03-02,09:00,17:00,-30"]}},
+    {"name": "break is not a number", "bad_value": "half hour", "append": {"shifts.csv": ["yan,2026-03-02,09:00,17:00,half hour"]}},
+    {"name": "break is not a whole number", "bad_value": "30.5", "append": {"shifts.csv": ["yan,2026-03-02,09:00,17:00,30.5"]}},
+    {"name": "empty employee", "append": {"shifts.csv": [",2026-03-02,09:00,17:00,0"]}},
+    {"name": "row with a missing column", "append": {"shifts.csv": ["yan,2026-03-02,09:00,17:00"]}},
+    {"name": "two overlapping shifts for one employee", "append": {"shifts.csv": ["zed,2026-03-02,16:00,18:00,0"]}}
+  ]
+}

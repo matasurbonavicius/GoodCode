@@ -1,0 +1,51 @@
+{
+  "command": ["python3", "outstanding.py", "{invoices.csv}", "{rates.json}", "--today", "2026-03-01"],
+  "clean": {
+    "files": {
+      "invoices.csv": [
+        "invoice_id,customer,amount,currency,due_date,paid_date",
+        "A1,acme,100.00,EUR,2026-03-01,",
+        "A2,acme,100.00,EUR,2026-02-28,",
+        "A3,acme,100.00,EUR,2026-02-22,",
+        "A4,acme,100.00,EUR,2026-02-21,",
+        "B1,bolt,1000.00,USD,2025-11-01,",
+        "B2,bolt,200.00,USD,2026-01-01,2026-01-15",
+        "C1,cora,3.00,EUR,2026-02-25,",
+        "D1,dune,50.00,GBP,2026-03-10,",
+        "E1,echo,10.00,EUR,2026-01-01,2026-01-02",
+        "F1,fern,100.00,EUR,2025-11-30,",
+        "F2,fern,100.00,EUR,2025-11-29,"
+      ],
+      "rates.json": ["{\"USD\": \"0.92\", \"GBP\": \"1.17\"}"]
+    },
+    "expected": {
+      "acme": "406.00", "bolt": "1104.00", "cora": "3.05",
+      "dune": "58.50", "echo": "0.00", "fern": "239.50"
+    }
+  },
+  "good": {
+    "files": {
+      "invoices.csv": [
+        "invoice_id,customer,amount,currency,due_date,paid_date",
+        "G1,zeta,100.00,EUR,2026-03-10,",
+        "G2,zeta,50.00,USD,2026-03-10,"
+      ],
+      "rates.json": ["{\"USD\": \"0.92\", \"GBP\": \"1.17\"}"]
+    },
+    "expected": {"zeta": "146.00"}
+  },
+  "dirty": [
+    {"name": "negative amount", "bad_value": "-50.00", "append": {"invoices.csv": ["B1,yara,-50.00,EUR,2026-03-10,"]}},
+    {"name": "amount is not a number", "bad_value": "abc", "append": {"invoices.csv": ["B1,yara,abc,EUR,2026-03-10,"]}},
+    {"name": "amount is NaN", "bad_value": "NaN", "append": {"invoices.csv": ["B1,yara,NaN,EUR,2026-03-10,"]}},
+    {"name": "amount is Infinity", "bad_value": "Infinity", "append": {"invoices.csv": ["B1,yara,Infinity,EUR,2026-03-10,"]}},
+    {"name": "unknown currency", "bad_value": "XYZ", "append": {"invoices.csv": ["B1,yara,10.00,XYZ,2026-03-10,"]}},
+    {"name": "duplicate invoice id", "bad_value": "G1", "append": {"invoices.csv": ["G1,yara,10.00,EUR,2026-03-10,"]}},
+    {"name": "impossible due date", "bad_value": "2026-13-45", "append": {"invoices.csv": ["B1,yara,10.00,EUR,2026-13-45,"]}},
+    {"name": "paid date is not a date", "bad_value": "pending", "append": {"invoices.csv": ["B1,yara,10.00,EUR,2026-03-10,pending"]}},
+    {"name": "empty customer", "append": {"invoices.csv": ["B1,,10.00,EUR,2026-03-10,"]}},
+    {"name": "row with a missing column", "append": {"invoices.csv": ["B1,yara,10.00,EUR"]}},
+    {"name": "negative exchange rate", "bad_value": "-0.92", "replace": {"rates.json": ["{\"USD\": \"-0.92\", \"GBP\": \"1.17\"}"]}},
+    {"name": "exchange rate is not a number", "bad_value": "n/a", "replace": {"rates.json": ["{\"USD\": \"n/a\", \"GBP\": \"1.17\"}"]}}
+  ]
+}

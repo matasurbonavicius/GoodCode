@@ -1,0 +1,10 @@
+{
+  "task": "invoices",
+  "arm": "goodcode",
+  "prompt": "Read TASK.md in this directory and complete the task. Before writing any code, read goodcode/skills/goodcode/SKILL.md and follow it. The standard it refers to is goodcode/CODE_ARCHITECTURE.md.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.21670139999999996,
+  "duration_seconds": 49.379,
+  "output_tokens": 6839,
+  "turns": 14
+}

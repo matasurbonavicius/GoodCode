@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="432" viewBox="0 0 880 432" role="img" aria-label="A refund function written by an agent. /goodcode-review marks five of its lines, each with a rule id: GC-24 twice, GC-27, GC-19 and GC-11. Then the function is replaced by the version that follows the standard: one pure function that decides and one that does.">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    @keyframes k0 { 0%, 10.48% { opacity: 0 } 12.38%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k0 { opacity: 0; animation: k0 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k1 { 0%, 15.24% { opacity: 0 } 17.14%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k1 { opacity: 0; animation: k1 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k2 { 0%, 20.00% { opacity: 0 } 21.90%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k2 { opacity: 0; animation: k2 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k3 { 0%, 24.76% { opacity: 0 } 26.67%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k3 { opacity: 0; animation: k3 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k4 { 0%, 29.52% { opacity: 0 } 31.43%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k4 { opacity: 0; animation: k4 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k5 { 0%, 55.24% { opacity: 0 } 57.14%, 96.19% { opacity: 1 } 98.10%, 100% { opacity: 0 } }
+    .k5 { opacity: 0; animation: k5 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k6 { 0%, 60.95% { opacity: 0 } 62.86%, 96.19% { opacity: 1 } 98.10%, 100% { opacity: 0 } }
+    .k6 { opacity: 0; animation: k6 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k7 { 0%, 0.00% { opacity: 0 } 1.90%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k7 { opacity: 0; animation: k7 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k8 { 0%, 47.62% { opacity: 0 } 49.52%, 96.19% { opacity: 1 } 98.10%, 100% { opacity: 0 } }
+    .k8 { opacity: 0; animation: k8 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k9 { 0%, 0.00% { opacity: 0 } 1.90%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k9 { opacity: 0; animation: k9 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k10 { 0%, 5.71% { opacity: 0 } 7.62%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k10 { opacity: 0; animation: k10 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k11 { 0%, 35.24% { opacity: 0 } 37.14%, 44.76% { opacity: 1 } 46.67%, 100% { opacity: 0 } }
+    .k11 { opacity: 0; animation: k11 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k12 { 0%, 47.62% { opacity: 0 } 49.52%, 96.19% { opacity: 1 } 98.10%, 100% { opacity: 0 } }
+    .k12 { opacity: 0; animation: k12 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+    @keyframes k13 { 0%, 66.67% { opacity: 0 } 68.57%, 96.19% { opacity: 1 } 98.10%, 100% { opacity: 0 } }
+    .k13 { opacity: 0; animation: k13 21.0s linear infinite; animation-delay: calc(0s - var(--t, 0s)); }
+  </style>
+  <rect x="0.5" y="0.5" width="879" height="431" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <path d="M1 36 V13 a12 12 0 0 1 12 -12 H867 a12 12 0 0 1 12 12 V36 Z" fill="#161b22"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+  <text x="440.0" y="23" text-anchor="middle" fill="#7d8590" class="k7">billing/refund.py · written by an agent</text>
+  <text x="440.0" y="23" text-anchor="middle" fill="#7d8590" class="k8">the same refund · written to the standard</text>
+
+  <g class="k9">
+    <text x="28.0" y="72" xml:space="preserve"><tspan fill="#ff7b72">def</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#d2a8ff">refund</tspan><tspan fill="#e6edf3">(order_id, amount):</tspan></text>
+    <text x="59.3" y="94" xml:space="preserve"><tspan fill="#ff7b72">try</tspan><tspan fill="#e6edf3">:</tspan></text>
+    <text x="90.6" y="116" xml:space="preserve"><tspan fill="#e6edf3">order = db.get(order_id)</tspan></text>
+    <text x="90.6" y="138" xml:space="preserve"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> order.status == </tspan><tspan fill="#a5d6ff">&quot;paid&quot;</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#ff7b72">or</tspan><tspan fill="#e6edf3"> order.status == </tspan><tspan fill="#a5d6ff">&quot;shipped&quot;</tspan><tspan fill="#e6edf3">:</tspan></text>
+    <text x="122.0" y="160" xml:space="preserve"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> amount &gt; order.total:</tspan></text>
+    <text x="153.3" y="182" xml:space="preserve"><tspan fill="#e6edf3">amount = order.total</tspan></text>
+    <text x="122.0" y="204" xml:space="preserve"><tspan fill="#e6edf3">db.update(order_id, status=</tspan><tspan fill="#a5d6ff">&quot;refunded&quot;</tspan><tspan fill="#e6edf3">, refunded=amount)</tspan></text>
+    <text x="122.0" y="226" xml:space="preserve"><tspan fill="#e6edf3">send_email(order.customer, </tspan><tspan fill="#a5d6ff">f&quot;Refunded {amount}&quot;</tspan><tspan fill="#e6edf3">)</tspan></text>
+    <text x="59.3" y="248" xml:space="preserve"><tspan fill="#ff7b72">except</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#ffa657">Exception</tspan><tspan fill="#e6edf3">:</tspan></text>
+    <text x="90.6" y="270" xml:space="preserve"><tspan fill="#ff7b72">pass</tspan></text>
+  </g>
+  <g class="k10"><text x="28" y="320"><tspan fill="#7ee787">❯</tspan><tspan fill="#e6edf3"> /goodcode-review</tspan></text></g>
+  <g class="k0">
+      <rect x="18" y="232" width="542" height="44" rx="4" fill="#ff7b72" fill-opacity=".11" stroke="#ff7b72" stroke-opacity=".45"/>
+      <rect x="572" y="243.0" width="58" height="22" rx="11" fill="#56d4dd"/>
+      <text x="601" y="258.5" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1117">GC-24</text>
+      <text x="640" y="258.5" font-size="12" fill="#e6edf3">failure looks like success</text>
+    </g>
+<g class="k1">
+      <rect x="18" y="122" width="542" height="22" rx="4" fill="#ff7b72" fill-opacity=".11" stroke="#ff7b72" stroke-opacity=".45"/>
+      <rect x="572" y="122.0" width="58" height="22" rx="11" fill="#56d4dd"/>
+      <text x="601" y="137.5" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1117">GC-27</text>
+      <text x="640" y="137.5" font-size="12" fill="#e6edf3">other orders vanish silently</text>
+    </g>
+<g class="k2">
+      <rect x="18" y="144" width="542" height="44" rx="4" fill="#ff7b72" fill-opacity=".11" stroke="#ff7b72" stroke-opacity=".45"/>
+      <rect x="572" y="155.0" width="58" height="22" rx="11" fill="#56d4dd"/>
+      <text x="601" y="170.5" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1117">GC-24</text>
+      <text x="640" y="170.5" font-size="12" fill="#e6edf3">quietly cut down to the total</text>
+    </g>
+<g class="k3">
+      <rect x="18" y="56" width="542" height="22" rx="4" fill="#ff7b72" fill-opacity=".11" stroke="#ff7b72" stroke-opacity=".45"/>
+      <rect x="572" y="56.0" width="58" height="22" rx="11" fill="#56d4dd"/>
+      <text x="601" y="71.5" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1117">GC-19</text>
+      <text x="640" y="71.5" font-size="12" fill="#e6edf3">negative or NaN gets through</text>
+    </g>
+<g class="k4">
+      <rect x="18" y="188" width="542" height="44" rx="4" fill="#ff7b72" fill-opacity=".11" stroke="#ff7b72" stroke-opacity=".45"/>
+      <rect x="572" y="199.0" width="58" height="22" rx="11" fill="#56d4dd"/>
+      <text x="601" y="214.5" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1117">GC-11</text>
+      <text x="640" y="214.5" font-size="12" fill="#e6edf3">decides, writes and emails</text>
+    </g>
+  <text x="28" y="346" fill="#7d8590" class="k11">7 findings. Each one has a rule id and a line. Fix first: GC-24, line 9.</text>
+
+  <g class="k12">
+    <text x="28.0" y="72" xml:space="preserve"><tspan fill="#ffa657">REFUNDABLE</tspan><tspan fill="#e6edf3"> = {</tspan><tspan fill="#ffa657">Status</tspan><tspan fill="#e6edf3">.</tspan><tspan fill="#ffa657">PAID</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#ffa657">Status</tspan><tspan fill="#e6edf3">.</tspan><tspan fill="#ffa657">SHIPPED</tspan><tspan fill="#e6edf3">}</tspan></text>
+    <text x="28.0" y="116" xml:space="preserve"><tspan fill="#ff7b72">def</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#d2a8ff">refund_amount</tspan><tspan fill="#e6edf3">(order: </tspan><tspan fill="#ffa657">Order</tspan><tspan fill="#e6edf3">, requested: </tspan><tspan fill="#ffa657">Money</tspan><tspan fill="#e6edf3">) -&gt; </tspan><tspan fill="#ffa657">Money</tspan><tspan fill="#e6edf3">:</tspan></text>
+    <text x="59.3" y="138" xml:space="preserve"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> order.status </tspan><tspan fill="#ff7b72">not</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#ff7b72">in</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#ffa657">REFUNDABLE</tspan><tspan fill="#e6edf3">:</tspan></text>
+    <text x="90.6" y="160" xml:space="preserve"><tspan fill="#ff7b72">raise</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#ffa657">NotRefundable</tspan><tspan fill="#e6edf3">(order.id, order.status)</tspan></text>
+    <text x="59.3" y="182" xml:space="preserve"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> requested &gt; order.total:</tspan></text>
+    <text x="90.6" y="204" xml:space="preserve"><tspan fill="#ff7b72">raise</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#ffa657">RefundExceedsTotal</tspan><tspan fill="#e6edf3">(order.id, requested, order.total)</tspan></text>
+    <text x="59.3" y="226" xml:space="preserve"><tspan fill="#ff7b72">return</tspan><tspan fill="#e6edf3"> requested</tspan></text>
+    <text x="28.0" y="270" xml:space="preserve"><tspan fill="#ff7b72">def</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#d2a8ff">handle_refund</tspan><tspan fill="#e6edf3">(command: </tspan><tspan fill="#ffa657">RefundCommand</tspan><tspan fill="#e6edf3">) -&gt; </tspan><tspan fill="#ff7b72">None</tspan><tspan fill="#e6edf3">:</tspan></text>
+    <text x="59.3" y="292" xml:space="preserve"><tspan fill="#e6edf3">order = orders.load(command.order_id)</tspan></text>
+    <text x="59.3" y="314" xml:space="preserve"><tspan fill="#e6edf3">amount = refund_amount(order, command.amount)</tspan></text>
+    <text x="59.3" y="336" xml:space="preserve"><tspan fill="#e6edf3">orders.save(order.refunded(amount))</tspan></text>
+    <text x="59.3" y="358" xml:space="preserve"><tspan fill="#e6edf3">mailer.send_refund_issued(order.customer, amount)</tspan></text>
+  </g>
+  <g class="k5">
+      <rect x="510" y="100.5" width="70" height="22" rx="11" fill="#7ee787"/>
+      <text x="544.9" y="116" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1117">decides</text>
+      <text x="590" y="116" font-size="12" fill="#7d8590">no database needed to test it</text>
+    </g>
+<g class="k6">
+      <rect x="510" y="254.5" width="48" height="22" rx="11" fill="#7ee787"/>
+      <text x="533.8" y="270" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1117">does</text>
+      <text x="568" y="270" font-size="12" fill="#7d8590">every effect, top to bottom</text>
+    </g>
+  <text x="28" y="408" fill="#7d8590" class="k13">Every way it can fail has a name. Nothing fails quietly.</text>
+</svg>

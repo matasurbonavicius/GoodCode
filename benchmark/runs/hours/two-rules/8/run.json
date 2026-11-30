@@ -1,0 +1,10 @@
+{
+  "task": "hours",
+  "arm": "two-rules",
+  "prompt": "Read TASK.md in this directory and complete the task. Follow these two rules. Everything from the outside world (user input, a file, a request, an environment variable, a stored row, another system's reply, a model's output) is turned once, where it enters, into a typed value, or rejected with a clear error. Parsing checks sense as well as shape: emptiness, range, sign, finiteness, duplicates, references to things that do not exist. A failure is reported where it is found. It is never swallowed, replaced with a default, or quietly clamped into range.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0890039,
+  "duration_seconds": 28.781,
+  "output_tokens": 4417,
+  "turns": 5
+}

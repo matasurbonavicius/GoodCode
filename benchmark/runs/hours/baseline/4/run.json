@@ -1,0 +1,10 @@
+{
+  "task": "hours",
+  "arm": "baseline",
+  "prompt": "Read TASK.md in this directory and complete the task.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0746363,
+  "duration_seconds": 25.524,
+  "output_tokens": 3378,
+  "turns": 5
+}

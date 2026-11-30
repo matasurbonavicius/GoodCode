@@ -1,0 +1,10 @@
+{
+  "task": "invoices",
+  "arm": "do-better",
+  "prompt": "Read TASK.md in this directory and complete the task. You are a senior software engineer. Write clean, simple, production-quality code. No slop.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0711115,
+  "duration_seconds": 24.102,
+  "output_tokens": 3022,
+  "turns": 6
+}

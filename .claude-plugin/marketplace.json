@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "goodcode",
+  "description": "A code standard for AI agents: 40 checkable rules, citable by id.",
+  "owner": {
+    "name": "Matas Urbonavicius",
+    "url": "https://github.com/matasurbonavicius"
+  },
+  "plugins": [
+    {
+      "name": "goodcode",
+      "description": "Write, review, refactor and trace code against the GoodCode standard, citing rule ids.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

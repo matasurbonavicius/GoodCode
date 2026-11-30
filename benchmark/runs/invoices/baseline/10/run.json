@@ -1,0 +1,10 @@
+{
+  "task": "invoices",
+  "arm": "baseline",
+  "prompt": "Read TASK.md in this directory and complete the task.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.06392199999999999,
+  "duration_seconds": 18.803,
+  "output_tokens": 2547,
+  "turns": 5
+}

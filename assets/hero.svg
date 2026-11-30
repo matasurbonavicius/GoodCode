@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-label="GoodCode, a software engineering standard for AI agents. Tired of slop code? GoodCode forces AI to adhere to strict coding standards. Costs over 2× more, produces the best AI-written code you've seen. Lines of typical agent code appear one by one, each marked with the rule it breaks.">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+    .slop { opacity: 0; animation: slop 16s infinite; }
+    .mark { opacity: 0; animation: mark 16s infinite; }
+    .s2 { animation-delay: 4s; } .s3 { animation-delay: 8s; } .s4 { animation-delay: 12s; }
+    @keyframes slop { 0% { opacity: 0 } 2%, 23% { opacity: 1 } 25%, 100% { opacity: 0 } }
+    @keyframes mark { 0%, 7% { opacity: 0 } 9%, 23% { opacity: 1 } 25%, 100% { opacity: 0 } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7ee787"/>
+      <stop offset="1" stop-color="#56d4dd"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="880" height="320" rx="16" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="879" height="319" rx="16" fill="none" stroke="#30363d"/>
+
+  <g class="sans">
+    <text x="48" y="70" font-size="11.5" font-weight="600" letter-spacing="1.9" fill="#7d8590">SOFTWARE ENGINEERING STANDARD FOR AI AGENTS</text>
+    <text x="45" y="136" font-size="60" font-weight="800" letter-spacing="1" fill="url(#word)">GOODCODE</text>
+    <text x="48" y="184" font-size="28" font-weight="600" fill="#e6edf3">Tired of slop code?</text>
+    <text x="48" y="224" font-size="14.5" fill="#c9d1d9">GoodCode forces AI to adhere to strict coding standards.</text>
+    <text x="48" y="246" font-size="14.5" fill="#c9d1d9">Costs over 2× more, produces the best AI-written</text>
+    <text x="48" y="268" font-size="14.5" fill="#c9d1d9">code you've seen.</text>
+  </g>
+
+  <!-- The card: what the agent wrote, then the rule it breaks. -->
+  <rect x="468" y="62" width="364" height="196" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="488" cy="82" r="5" fill="#ff5f57"/>
+  <circle cx="504" cy="82" r="5" fill="#febc2e"/>
+  <circle cx="520" cy="82" r="5" fill="#28c840"/>
+  <text x="812" y="86" class="mono" font-size="11.5" fill="#7d8590" text-anchor="end">your agent wrote</text>
+  <line x1="468" y1="102" x2="832" y2="102" stroke="#30363d"/>
+
+  <g class="mono" xml:space="preserve">
+    <g class="slop">
+      <text x="490" y="138"><tspan fill="#ff7b72">except</tspan><tspan fill="#e6edf3"> Exception:</tspan></text>
+      <text x="522" y="160" fill="#ff7b72">pass</text>
+    </g>
+    <g class="mark">
+      <rect x="486" y="120" width="328" height="50" rx="4" fill="#ff7b72" fill-opacity="0.10" stroke="#ff7b72" stroke-opacity="0.5"/>
+      <rect x="490" y="196" width="62" height="24" rx="12" fill="#56d4dd"/>
+      <text x="521" y="213" text-anchor="middle" font-weight="700" fill="#0d1117">GC-24</text>
+      <text x="564" y="213" fill="#e6edf3">No silent failure</text>
+      <text x="490" y="242" font-size="12" fill="#7d8590">The refund failed. Nobody knows.</text>
+    </g>
+
+    <g class="slop s2">
+      <text x="490" y="138"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> user </tspan><tspan fill="#ff7b72">is not</tspan><tspan fill="#79c0ff"> None</tspan><tspan fill="#e6edf3">:</tspan></text>
+      <text x="522" y="160" fill="#7d8590"># should never be None</text>
+    </g>
+    <g class="mark s2">
+      <rect x="486" y="120" width="328" height="50" rx="4" fill="#ff7b72" fill-opacity="0.10" stroke="#ff7b72" stroke-opacity="0.5"/>
+      <rect x="490" y="196" width="62" height="24" rx="12" fill="#56d4dd"/>
+      <text x="521" y="213" text-anchor="middle" font-weight="700" fill="#0d1117">GC-20</text>
+      <text x="564" y="213" fill="#e6edf3">Trust inside</text>
+      <text x="490" y="242" font-size="12" fill="#7d8590">A guard against what cannot happen.</text>
+    </g>
+
+    <g class="slop s3">
+      <text x="490" y="138"><tspan fill="#ff7b72">def</tspan><tspan fill="#d2a8ff"> send_email_v2</tspan><tspan fill="#e6edf3">(to, body):</tspan></text>
+      <text x="522" y="160" fill="#e6edf3">...</text>
+    </g>
+    <g class="mark s3">
+      <rect x="486" y="120" width="328" height="50" rx="4" fill="#ff7b72" fill-opacity="0.10" stroke="#ff7b72" stroke-opacity="0.5"/>
+      <rect x="490" y="196" width="62" height="24" rx="12" fill="#56d4dd"/>
+      <text x="521" y="213" text-anchor="middle" font-weight="700" fill="#0d1117">GC-40</text>
+      <text x="564" y="213" fill="#e6edf3">Finish the change</text>
+      <text x="490" y="242" font-size="12" fill="#7d8590">Two ways to send an email. Which is live?</text>
+    </g>
+
+    <g class="slop s4">
+      <text x="490" y="138"><tspan fill="#7d8590"># increment the counter</tspan></text>
+      <text x="490" y="160"><tspan fill="#e6edf3">counter += </tspan><tspan fill="#79c0ff">1</tspan></text>
+    </g>
+    <g class="mark s4">
+      <rect x="486" y="120" width="328" height="50" rx="4" fill="#ff7b72" fill-opacity="0.10" stroke="#ff7b72" stroke-opacity="0.5"/>
+      <rect x="490" y="196" width="62" height="24" rx="12" fill="#56d4dd"/>
+      <text x="521" y="213" text-anchor="middle" font-weight="700" fill="#0d1117">GC-35</text>
+      <text x="564" y="213" fill="#e6edf3">Comments say why</text>
+      <text x="490" y="242" font-size="12" fill="#7d8590">The comment repeats the code.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "task": "league",
+  "arm": "do-better",
+  "prompt": "Read TASK.md in this directory and complete the task. You are a senior software engineer. Write clean, simple, production-quality code. No slop.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.07576970000000001,
+  "duration_seconds": 25.841,
+  "output_tokens": 3154,
+  "turns": 6
+}

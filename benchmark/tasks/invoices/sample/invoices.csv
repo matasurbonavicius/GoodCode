@@ -1,0 +1,7 @@
+invoice_id,customer,amount,currency,due_date,paid_date
+INV-001,acme,250.00,EUR,2026-02-10,
+INV-002,acme,80.00,EUR,2026-01-05,2026-01-04
+INV-003,bolt,1200.00,USD,2026-02-20,
+INV-004,cora,40.50,GBP,2026-03-15,
+INV-005,bolt,300.00,USD,2025-12-01,2026-01-20
+INV-006,dune,75.00,EUR,2026-01-31,2026-02-02

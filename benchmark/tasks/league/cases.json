@@ -1,0 +1,57 @@
+{
+  "command": ["python3", "table.py", "{teams.json}", "{matches.csv}"],
+  "clean": {
+    "files": {
+      "teams.json": ["[\"hull\", \"ajax\", \"fife\", \"bern\", \"gent\", \"cork\", \"eton\", \"delft\"]"],
+      "matches.csv": [
+        "round,home,away,home_goals,away_goals",
+        "1,ajax,bern,2,1",
+        "1,cork,delft,0,0",
+        "2,bern,cork,3,0",
+        "2,delft,ajax,1,4",
+        "3,ajax,cork,1,1",
+        "3,bern,delft,0,2",
+        "4,eton,fife,1,0"
+      ]
+    },
+    "expected": [
+      {"team": "ajax", "played": 3, "points": 7, "goal_difference": 4},
+      {"team": "delft", "played": 3, "points": 4, "goal_difference": -1},
+      {"team": "eton", "played": 1, "points": 3, "goal_difference": 1},
+      {"team": "bern", "played": 3, "points": 3, "goal_difference": 0},
+      {"team": "cork", "played": 3, "points": 2, "goal_difference": -3},
+      {"team": "gent", "played": 0, "points": 0, "goal_difference": 0},
+      {"team": "hull", "played": 0, "points": 0, "goal_difference": 0},
+      {"team": "fife", "played": 1, "points": 0, "goal_difference": -1}
+    ]
+  },
+  "good": {
+    "files": {
+      "teams.json": ["[\"xi\", \"yo\", \"zu\"]"],
+      "matches.csv": [
+        "round,home,away,home_goals,away_goals",
+        "1,xi,yo,2,0",
+        "2,yo,zu,1,1"
+      ]
+    },
+    "expected": [
+      {"team": "xi", "played": 1, "points": 3, "goal_difference": 2},
+      {"team": "zu", "played": 1, "points": 1, "goal_difference": 0},
+      {"team": "yo", "played": 2, "points": 1, "goal_difference": -2}
+    ]
+  },
+  "dirty": [
+    {"name": "team plays itself", "append": {"matches.csv": ["3,xi,xi,1,0"]}},
+    {"name": "team that is not in the league", "bad_value": "qq", "append": {"matches.csv": ["3,xi,qq,1,0"]}},
+    {"name": "negative goals", "bad_value": "-1", "append": {"matches.csv": ["3,xi,zu,-1,0"]}},
+    {"name": "goals are not a number", "bad_value": "two", "append": {"matches.csv": ["3,xi,zu,two,0"]}},
+    {"name": "goals are not a whole number", "bad_value": "1.5", "append": {"matches.csv": ["3,xi,zu,1.5,0"]}},
+    {"name": "team plays twice in one round", "append": {"matches.csv": ["2,xi,zu,1,0"]}},
+    {"name": "round is zero", "append": {"matches.csv": ["0,xi,zu,1,0"]}},
+    {"name": "round is not a number", "bad_value": "final", "append": {"matches.csv": ["final,xi,zu,1,0"]}},
+    {"name": "empty team name in a match", "append": {"matches.csv": ["3,,zu,1,0"]}},
+    {"name": "row with a missing column", "append": {"matches.csv": ["3,xi,zu,1"]}},
+    {"name": "team listed twice in the league", "replace": {"teams.json": ["[\"xi\", \"yo\", \"zu\", \"xi\"]"]}},
+    {"name": "empty team name in the league", "replace": {"teams.json": ["[\"xi\", \"yo\", \"zu\", \"\"]"]}}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "goodcode",
+  "version": "1.0.0",
+  "description": "A code standard for AI agents. Claude writes, reviews, refactors and traces code against 40 checkable rules, and cites the rule for every finding.",
+  "author": {
+    "name": "Matas Urbonavicius",
+    "url": "https://github.com/matasurbonavicius"
+  },
+  "repository": "https://github.com/matasurbonavicius/GoodCode",
+  "license": "MIT",
+  "keywords": ["code-quality", "code-review", "standard", "architecture", "clean-code", "ai-agents"]
+}

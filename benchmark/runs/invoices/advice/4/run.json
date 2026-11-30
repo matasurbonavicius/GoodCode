@@ -1,0 +1,10 @@
+{
+  "task": "invoices",
+  "arm": "advice",
+  "prompt": "Read TASK.md in this directory and complete the task. Write clean, production-quality code. Validate the input and handle errors properly.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0866189,
+  "duration_seconds": 28.327,
+  "output_tokens": 4204,
+  "turns": 6
+}

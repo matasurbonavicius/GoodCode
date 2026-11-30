@@ -1,0 +1,10 @@
+{
+  "task": "league",
+  "arm": "baseline",
+  "prompt": "Read TASK.md in this directory and complete the task.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.06257789999999999,
+  "duration_seconds": 19.241,
+  "output_tokens": 2517,
+  "turns": 5
+}
